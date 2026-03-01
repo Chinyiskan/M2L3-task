@@ -1,6 +1,6 @@
 # StartupPay — Payroll Engine 💸
 
-> **M2L3 · Sprint de clase · ~35 min**
+> **M2L3 · Sprint de clase · ~20 min**
 
 ---
 
@@ -9,8 +9,9 @@
 Son las 9:15 AM. Llegas al daily standup y el Tech Lead dice:
 
 > *"Necesitamos generar la nómina de este mes antes del cierre de cuentas.
-> El sistema ya tiene el HTML, el CSS y los datos de los cinco freelancers.
-> Alguien tiene que conectar el botón y hacer que esto funcione.
+> El sistema ya tiene el HTML, el CSS, los datos de los cinco freelancers
+> y hasta la lógica de pantalla lista.
+> Alguien tiene que conectar el motor — el bucle que procesa a todos.
 > El ticket es tuyo."*
 
 Silencio. Todos te miran. Abres VS Code.
@@ -62,33 +63,43 @@ vuelta 2 → acumulador = pago₁ + pago₂
 
 ---
 
-## 🎫 Tu ticket — 25/30 min
+## 🎫 Tu ticket — 20 min
 
-El botón **Generar Nómina** ya está conectado a la función `generarNomina()` en el `script.js`. La función existe pero está vacía. Tu misión es completarla.
+El botón **Generar Nómina** ya está conectado a `generarNomina()` en el `script.js`. La preparación de pantalla y el resumen final ya están implementados. Tu misión es completar el interior: los acumuladores y el bucle.
 
 Al presionar el botón debe ocurrir esto:
 
-- El estado inicial desaparece y aparecen las tarjetas de los empleados
-- Cada tarjeta muestra nombre, horas trabajadas, tarifa por hora y pago del mes
-- Al pie aparece el resumen con el total de nómina que pagó la empresa
+- Aparecen las tarjetas de los cinco freelancers con su desglose
+- Las stat cards del hero muestran las horas totales y el monto de la nómina
+- Al pie aparece el resumen con el total que pagó la empresa
 
 Sigue los comentarios `TODO` del `script.js` de arriba a abajo.
 
-> 💡 **Tip del Tech Lead:** Los datos están en variables separadas (`empleado1Nombre`, `empleado2Horas`...), no en un array. Dentro del bucle necesitas un `if / else if` para saber qué variables leer según el valor de `i`. Sí, es incómodo. Eso es intencional — la próxima semana entenderás por qué existen los arrays. 😉
+> 💡 **Tip del Tech Lead:** Los datos están en variables separadas (`empleado1Nombre`, `empleado2Horas`...). Dentro del bucle necesitas un `if / else if` para saber qué variables leer según el valor de `i`. Sí, es incómodo. La próxima semana entenderás por qué existen los arrays. 😉
 
-> 💡 **Tip del Tech Lead:** Para agregar tarjetas sin borrar las anteriores usa `innerHTML +=`. Pero antes del bucle sí debes limpiar el contenedor con `innerHTML = ""`.
+> 💡 **Tip del Tech Lead:** La función `crearTarjeta()` ya está construida en el `script.js`. Léela, entiende qué parámetros recibe y llámala con los datos correctos.
+
+> ⚠️ **Importante:** El código del resumen final ya usa las variables `acumulador` y `horasTotales`. Asegúrate de nombrarlas exactamente así en el TODO 1, o el código de abajo no va a funcionar.
 
 ---
 
 ## 🔥 Extra Bonus — 10 min
 
-Vuelve al interior del `for` y agrega un **semáforo de horas** que coloree cada tarjeta según las horas trabajadas:
+Dentro del `for`, antes de agregar la tarjeta, declara una variable `etiqueta` y asígnale un texto según las horas del empleado:
 
-- 🟢 Más de 40 horas → `"horas-altas"` — Full-time
-- 🟡 Entre 20 y 40 → `"horas-medias"` — Part-time
-- 🔴 Menos de 20 → `"horas-bajas"` — Bajo horas
+- 🟢 Más de 40 horas → `"🟢 Full-time"`
+- 🟡 Entre 20 y 40 → `"🟡 Part-time"`
+- 🔴 Menos de 20 → `"🔴 Bajo horas"`
 
-Declara una variable `claseColor` con el valor correspondiente y úsala en el `className` del div de la tarjeta. Calcula `claseColor` **antes** de construir el HTML.
+Luego muéstrala en consola junto al nombre. Resultado esperado:
+
+```
+Sara Méndez → 🟢 Full-time
+Luis Torres → 🟡 Part-time
+Valeria Cruz → 🔴 Bajo horas
+Andrés Ríos → 🟡 Part-time
+Camila Vega → 🟢 Full-time
+```
 
 ---
 
@@ -104,4 +115,4 @@ Declara una variable `claseColor` con el valor correspondiente y úsala en el `c
 
 **Módulo:** 2 — Lección 3: Bucles
 **Dificultad:** ⭐⭐ Intermedio
-**Tiempo:** 30 min + 10 min extra bonus
+**Tiempo:** 20 min + 10 min extra bonus

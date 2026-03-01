@@ -14,35 +14,70 @@
 // ────────────────────────────────────────────────────────────
 
 let empleado1Nombre = "Sara Méndez";
-let empleado1Horas = 45;
+let empleado1Horas  = 45;
 let empleado1Tarifa = 25000;
 
 let empleado2Nombre = "Luis Torres";
-let empleado2Horas = 32;
+let empleado2Horas  = 32;
 let empleado2Tarifa = 30000;
 
 let empleado3Nombre = "Valeria Cruz";
-let empleado3Horas = 18;
+let empleado3Horas  = 18;
 let empleado3Tarifa = 28000;
 
 let empleado4Nombre = "Andrés Ríos";
-let empleado4Horas = 40;
+let empleado4Horas  = 40;
 let empleado4Tarifa = 22000;
 
 let empleado5Nombre = "Camila Vega";
-let empleado5Horas = 55;
+let empleado5Horas  = 55;
 let empleado5Tarifa = 35000;
 
 let totalEmpleados = 5;
 
 
 // ────────────────────────────────────────────────────────────
-//  FUNCIONES BASE (ya implementadas ✅)
+//  FUNCIONES DE APOYO (ya implementadas ✅ — no las modifiques)
 // ────────────────────────────────────────────────────────────
 
 // Recibe un número y retorna un string con formato "$1.125.000"
 function formatearDinero(numero) {
     return "$" + numero.toLocaleString("es-CO");
+}
+
+// Recibe los datos de un empleado y retorna su tarjeta HTML lista.
+// Tu único trabajo es llamarla con los argumentos correctos dentro del for.
+//
+//   Uso:     crearTarjeta(nombre, horas, tarifa, pago)
+//   Retorna: string con el HTML de la tarjeta
+function crearTarjeta(nombre, horas, tarifa, pago) {
+    return `
+        <div class="col-md-4">
+            <div class="sp-card">
+                <div class="sp-card-header">
+                    <div class="sp-avatar">${nombre.charAt(0)}</div>
+                    <div>
+                        <p class="sp-card-name">${nombre}</p>
+                        <p class="sp-card-role">Freelancer</p>
+                    </div>
+                </div>
+                <div class="sp-card-body">
+                    <div class="sp-card-row">
+                        <span>Horas trabajadas</span>
+                        <strong>${horas} h</strong>
+                    </div>
+                    <div class="sp-card-row">
+                        <span>Tarifa por hora</span>
+                        <strong>${formatearDinero(tarifa)}</strong>
+                    </div>
+                    <div class="sp-card-total">
+                        <span>Pago del mes</span>
+                        <strong>${formatearDinero(pago)}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
 }
 
 
@@ -53,19 +88,10 @@ function formatearDinero(numero) {
 document.getElementById("fechaActual").textContent =
     new Date().toLocaleDateString("es-CO", {
         weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
+        day:     "2-digit",
+        month:   "short",
+        year:    "numeric",
     });
-
-
-// ────────────────────────────────────────────────────────────
-//  EVENTO DEL BOTÓN (ya conectado — no lo toques)
-// ────────────────────────────────────────────────────────────
-
-document
-    .getElementById("btnGenerarNomina")
-    .addEventListener("click", generarNomina);
 
 
 // ════════════════════════════════════════════════════════════
@@ -73,68 +99,49 @@ document
 // ════════════════════════════════════════════════════════════
 //
 //  El botón ya está conectado a esta función.
-//  Tu misión: completarla para que el bucle recorra los 5
-//  empleados, calcule el pago de cada uno y muestre su tarjeta.
+//  Tu misión: completar los TODO del interior — el resto ya está listo.
 //
-//  📐 FÓRMULA:
-//    pagoTotal = horas × tarifa
-//    Ejemplo: 45 horas × $25.000 = $1.125.000
-//
-//  📐 ACUMULADOR:
-//    Declara una variable en 0 antes del for.
-//    En cada vuelta súmale el pagoTotal del empleado.
-//    Al final tienes el costo total de la nómina del mes.
-//
-//  ⚠️ DATO CLAVE:
-//    Los datos están en variables separadas (empleado1Nombre,
-//    empleado2Horas, etc.), no en un array.
-//    Dentro del bucle necesitas un if/else if para saber
-//    qué variables leer según el valor de i.
-//    Sí, es incómodo. Eso es intencional. 😉
+//  📐 FÓRMULA:    pagoTotal = horas × tarifa
+//  📐 ACUMULADOR: una variable en 0 que va sumando cada pagoTotal.
+//                 Debe vivir ANTES del for, no dentro.
 
 function generarNomina() {
 
-    // TODO: Oculta el estado inicial y prepara el contenedor de tarjetas.
-    //   ids: "estadoInicial" y "contenedorNomina"
+    // Prepara la pantalla (ya implementado ✅)
+    document.getElementById("estadoInicial").style.display = "none";
+    document.getElementById("contenedorNomina").innerHTML  = "";
 
-
-
-    // TODO: Declara el acumulador de nómina ANTES del for, iniciado en 0.
+    // TODO 1 — Declara los acumuladores antes del for.
+    //   Necesitas uno para el dinero y otro para las horas totales.
 
 
 
     for (let i = 1; i <= totalEmpleados; i++) {
 
-        // TODO: Declara nombre, horas y tarifa.
-        //   Usa if / else if para asignarles los datos del empleado correcto
-        //   según el valor de i.
+        // TODO 2 — Según el valor de i, asigna nombre, horas y tarifa
+        //   del empleado correspondiente usando if / else if.
 
 
 
-        // TODO: Calcula pagoTotal = horas × tarifa.
+        // TODO 3 — Calcula pagoTotal y acumula tanto el dinero como las horas.
 
 
 
-        // TODO: Suma pagoTotal al acumulador.
-
-
-
-        // TODO: Construye la tarjeta HTML del empleado y agrégala al contenedor.
-        //   Debe mostrar: nombre, horas trabajadas, tarifa por hora y pago total.
-        //   Usa formatearDinero() para los valores de dinero.
-        //   Para agregar sin borrar las tarjetas anteriores: innerHTML +=
+        // TODO 4 — Llama a crearTarjeta() y agrega el resultado al contenedor.
 
 
 
     } // ← fin del for
 
 
-    // TODO: Muestra el resumen de nómina total al pie de la página.
-    //   id del bloque: "resumenTotal" (tiene la clase "d-none", quítasela)
-    //   id del monto:  "totalNomina"
-    //   id del conteo: "resumenEmpleados"
+    // Resumen al pie (ya implementado ✅)
+    document.getElementById("resumenTotal").classList.remove("d-none");
+    document.getElementById("totalNomina").textContent      = formatearDinero(acumulador);
+    document.getElementById("resumenEmpleados").textContent = totalEmpleados;
 
-
+    // Stat cards del hero (ya implementado ✅)
+    document.getElementById("statHoras").textContent = horasTotales + " h";
+    document.getElementById("statTotal").textContent = formatearDinero(acumulador);
 
 } // ← fin de generarNomina()
 
@@ -143,13 +150,12 @@ function generarNomina() {
 //  🔥 EXTRA BONUS: SEMÁFORO DE HORAS
 // ════════════════════════════════════════════════════════════
 //
-//  Si terminaste el ticket principal, vuelve al interior del for
-//  y agrega lógica para colorear cada tarjeta según las horas:
+//  Dentro del for, antes del TODO 4, declara una variable etiqueta
+//  y asígnale un valor según las horas del empleado:
 //
-//    · Más de 40 horas  → clase CSS "horas-altas"   🟢 Full-time
-//    · Entre 20 y 40    → clase CSS "horas-medias"  🟡 Part-time
-//    · Menos de 20      → clase CSS "horas-bajas"   🔴 Bajo horas
+//    · Más de 40 horas  →  "🟢 Full-time"
+//    · Entre 20 y 40    →  "🟡 Part-time"
+//    · Menos de 20      →  "🔴 Bajo horas"
 //
-//  Declara una variable claseColor antes de construir la tarjeta
-//  y úsala en el className del div principal de la tarjeta.
-//  El orden importa: calcula claseColor ANTES de armar el HTML.
+//  Luego muéstrala en consola junto al nombre del empleado.
+//  Resultado esperado: "Sara Méndez → 🟢 Full-time"
